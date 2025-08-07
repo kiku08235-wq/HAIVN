@@ -1,0 +1,81 @@
+-- haidz Script
+
+-- Create a red menu
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Parent = game.CoreGui
+
+local Frame = Instance.new("Frame")
+Frame.Size = UDim2.new(0, 200, 0, 250)
+Frame.Position = UDim2.new(0.5, -100, 0.5, -125)
+Frame.BackgroundColor3 = Color3.new(1, 0, 0) -- Red color
+Frame.Parent = ScreenGui
+
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, 0, 0, 20)
+Title.Text = "haidz Fly Menu"
+Title.TextColor3 = Color3.new(1, 1, 1) -- White color
+Title.Parent = Frame
+
+local FlyButton = Instance.new("TextButton")
+FlyButton.Size = UDim2.new(0.8, 0, 0, 30)
+FlyButton.Position = UDim2.new(0.1, 0, 0.2, 0)
+FlyButton.Text = "Bay"
+FlyButton.TextColor3 = Color3.new(1, 1, 1) -- White color
+FlyButton.BackgroundColor3 = Color3.new(0.5, 0, 0) -- Dark red color
+FlyButton.Parent = Frame
+
+local SpeedLabel = Instance.new("TextLabel")
+SpeedLabel.Size = UDim2.new(0.8, 0, 0, 20)
+SpeedLabel.Position = UDim2.new(0.1, 0, 0.5, 0)
+SpeedLabel.Text = "Speed: 5"
+SpeedLabel.TextColor3 = Color3.new(1, 1, 1) -- White color
+SpeedLabel.Parent = Frame
+
+local SpeedUpButton = Instance.new("TextButton")
+SpeedUpButton.Size = UDim2.new(0.3, 0, 0, 30)
+SpeedUpButton.Position = UDim2.new(0.1, 0, 0.7, 0)
+SpeedUpButton.Text = "+"
+SpeedUpButton.TextColor3 = Color3.new(1, 1, 1) -- White color
+SpeedUpButton.BackgroundColor3 = Color3.new(0.5, 0, 0) -- Dark red color
+SpeedUpButton.Parent = Frame
+
+local SpeedDownButton = Instance.new("TextButton")
+SpeedDownButton.Size = UDim2.new(0.3, 0, 0, 30)
+SpeedDownButton.Position = UDim2.new(0.6, 0, 0.7, 0)
+SpeedDownButton.Text = "-"
+SpeedDownButton.TextColor3 = Color3.new(1, 1, 1) -- White color
+SpeedDownButton.BackgroundColor3 = Color3.new(0.5, 0, 0) -- Dark red color
+SpeedDownButton.Parent = Frame
+
+local ToggleButton = Instance.new("TextButton")
+ToggleButton.Size = UDim2.new(0.2, 0, 0, 20)
+ToggleButton.Position = UDim2.new(0.8, 0, 0, 0)
+ToggleButton.Text = "Hide"
+ToggleButton.TextColor3 = Color3.new(1, 1, 1) -- White color
+ToggleButton.BackgroundColor3 = Color3.new(0.5, 0, 0) -- Dark red color
+ToggleButton.Parent = Frame
+
+local StopFlyButton = Instance.new("TextButton")
+StopFlyButton.Size = UDim2.new(0.8, 0, 0, 30)
+StopFlyButton.Position = UDim2.new(0.1, 0, 0.9, 0)
+StopFlyButton.Text = "Dừng Bay"
+StopFlyButton.TextColor3 = Color3.new(1, 1, 1) -- White color
+StopFlyButton.BackgroundColor3 = Color3.new(0.5, 0, 0) -- Dark red color
+StopFlyButton.Parent = Frame
+
+-- Variables
+local speed = 5
+local flying = false
+local menuVisible = true
+
+-- Create fly function
+local function fly()
+    flying = true
+    local player = game.Players.LocalPlayer
+    local character = player.Character
+    local humanoidRootPart = character:WaitForChild("HumanoidRootPart")
+    humanoidRootPart.Anchored = true
+    while flying do
+        if game:GetService("UserInputService"):IsKeyDown(Enum.KeyCode.W) then
+            humanoidRootPart.CFrame = humanoidRootPart.CFrame + Vector3
+  
